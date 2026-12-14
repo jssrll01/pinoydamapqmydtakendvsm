@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0C0A" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Pinoy Dama - play Filipino Dama (Checkers) against friends or the AI. Tutorial, puzzles, replay and stats." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pinoy Dama" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Pinoy Dama</title>
+    <style>
+      html,body{margin:0;background:#0E0C0A}
+      .boot{min-height:100dvh;display:grid;place-items:center}
+      .boot i{width:44px;height:44px;border-radius:50%;border:3px solid #2E2924;border-top-color:#E0A93B;animation:b .9s linear infinite}
+      @keyframes b{to{transform:rotate(360deg)}}
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot"><i></i></div></div>
+    <noscript>Pinoy Dama needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

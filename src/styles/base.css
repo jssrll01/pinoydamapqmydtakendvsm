@@ -1,0 +1,70 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;font-size:16px;height:100%}
+body{min-height:100%;background:var(--bg-0);color:var(--text-1);font-family:var(--font-ui);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;
+  overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#root{min-height:100dvh}
+input,textarea{user-select:text;-webkit-user-select:text;font:inherit;color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+img{-webkit-user-drag:none;user-drag:none}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:var(--r-1)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+::-webkit-scrollbar{width:0;height:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* layout */
+.app{min-height:100dvh;display:flex;flex-direction:column;padding-top:var(--safe-t);padding-left:var(--safe-l);padding-right:var(--safe-r)}
+.main{flex:1;width:min(100%,640px);margin:0 auto;padding:var(--s-4) var(--s-4) calc(var(--nav-h) + var(--safe-b) + var(--s-6))}
+.main--wide{width:min(100%,980px)}
+.main--nonav{padding-bottom:calc(var(--safe-b) + var(--s-5))}
+.stack{display:flex;flex-direction:column;gap:calc(var(--s-4)*var(--density))}
+.stack--lg{gap:calc(var(--s-5)*var(--density))}
+.flex{display:flex;align-items:center;gap:var(--s-3)}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+.center{text-align:center}
+.muted{color:var(--text-2)}
+.faint{color:var(--text-3)}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em}
+.num{font-variant-numeric:tabular-nums}
+.divider{height:1px;background:var(--line);border:0}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* subtle woven (banig / inabel inspired) texture */
+.weave{background-image:
+  repeating-linear-gradient(45deg,rgba(224,169,59,.055) 0 5px,transparent 5px 10px),
+  repeating-linear-gradient(-45deg,rgba(224,169,59,.055) 0 5px,transparent 5px 10px)}
+
+/* keyframes (transform / opacity only) */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{opacity:.6;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseRing{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes reveal{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+
+.page{animation:pageIn var(--dur-3) var(--ease) both}
+.fade-up{animation:fadeUp var(--dur-3) var(--ease) both}
+.pop-in{animation:popIn var(--dur-3) var(--ease-spring) both}
+.reveal{display:inline-block;animation:reveal var(--dur-3) var(--ease) both}
+.spin{animation:spin .9s linear infinite}
+.stagger>*{animation:fadeUp var(--dur-3) var(--ease) both;animation-delay:calc(var(--i,0) * var(--m) * 50ms)}
+.stagger>*:nth-child(1){--i:0}.stagger>*:nth-child(2){--i:1}.stagger>*:nth-child(3){--i:2}
+.stagger>*:nth-child(4){--i:3}.stagger>*:nth-child(5){--i:4}.stagger>*:nth-child(6){--i:5}
+.stagger>*:nth-child(7){--i:6}.stagger>*:nth-child(8){--i:7}.stagger>*:nth-child(9){--i:8}
+.stagger>*:nth-child(n+10){--i:9}
+
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
+html[data-motion="reduced"] .spin{animation-duration:1.6s}
